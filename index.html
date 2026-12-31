@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A New Year Surprise For Hira Rajput ✨</title>
+
+  <meta property="og:title" content="A New Year Surprise For Hira Rajput ✨" />
+  <meta property="og:description" content="A new year is here, and I wanted its first moments to feel special..." />
+  <meta property="og:image" content="./assets/photo1.jpg" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- New Year 2027: Midnight Reveal + Clock Intro -->
+  <div id="curtainOverlay" class="curtain-overlay" aria-label="Opening surprise curtain">
+    <div class="curtain-valance" aria-hidden="true"></div>
+    <div class="curtain-panel curtain-left" aria-hidden="true"></div>
+    <div class="curtain-panel curtain-right" aria-hidden="true"></div>
+
+    <button id="openCurtainBtn" class="curtain-cta" type="button">
+      Open Your New Year Surprise
+    </button>
+
+    <div id="midnightStage" class="midnight-stage" aria-live="polite">
+      <p id="midnightTitle" class="midnight-title">Our New Chapter Begins At Midnight</p>
+      <div class="clock-face" aria-hidden="true">
+        <span class="clock-num n12">12</span>
+        <span class="clock-num n3">3</span>
+        <span class="clock-num n6">6</span>
+        <span class="clock-num n9">9</span>
+        <div id="minuteHand" class="clock-hand minute-hand"></div>
+        <div id="hourHand" class="clock-hand hour-hand"></div>
+        <div class="clock-center"></div>
+      </div>
+      <p id="midnightClockText" class="midnight-clock-label">Make a wish... ✨</p>
+      <p id="midnightSub" class="midnight-sub"></p>
+      <button id="enterSiteBtn" class="btn-begin midnight-enter" type="button">
+        Continue →
+      </button>
+    </div>
+  </div>
+
+  <div id="rosePetalsLayer" class="rose-petals-layer" aria-hidden="true"></div>
+  <audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
+
+  <main class="app">
+    <!-- Top Step Bar (00 - 07) + Music Button -->
+    <header class="topbar">
+      <div id="stepStrip" class="step-strip" aria-label="Page numbers"></div>
+      <button id="audioToggleBtn" class="music-circle" type="button" title="Toggle music" aria-label="Toggle music">
+        ♪
+      </button>
+    </header>
+
+    <!-- 00: Screenshot Style Intro Page -->
+    <section class="screen active" data-step="0">
+      <div class="confetti-dots" aria-hidden="true"></div>
+
+      <div class="cat-badge">
+        <img id="catBadgeImg" src="./cat.png" alt="Cute party cat" />
+        <svg id="catFallbackSvg" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="#f8f4ea" />
+          <path d="M32 46 L26 24 L48 35 Z" fill="#fff" stroke="#d6b46a" stroke-width="3" />
+          <path d="M88 46 L94 24 L72 35 Z" fill="#fff" stroke="#d6b46a" stroke-width="3" />
+          <ellipse cx="60" cy="68" rx="34" ry="29" fill="#ffffff" stroke="#d6b46a" stroke-width="3" />
+          <polygon points="56,22 76,30 62,48" fill="#f1dfad" stroke="#9b793b" stroke-width="2" />
+          <circle cx="48" cy="66" r="4" fill="#101d35" />
+          <circle cx="72" cy="66" r="4" fill="#101d35" />
+          <ellipse cx="38" cy="73" rx="6" ry="4" fill="#d6b46a" opacity="0.7" />
+          <ellipse cx="82" cy="73" rx="6" ry="4" fill="#d6b46a" opacity="0.7" />
+          <path d="M54 74 Q60 80 66 74" fill="none" stroke="#101d35" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <p id="eyebrowText" class="eyebrow">A NEW YEAR SURPRISE FOR HIRA RAJPUT</p>
+      <h1 id="introHeading">A New Year, A Beautiful Beginning</h1>
+      <div class="heart-divider" aria-hidden="true">❤️❤️❤️</div>
+      <p id="introSub1" class="subtext">A new year is here, and I wanted its first moments to feel special...</p>
+      <p id="introSub2" class="subtext muted-line">
+        Because having you in my life makes every year more meaningful.
+      </p>
+
+      <button id="startBtn" class="btn-begin" type="button">Let's Begin →</button>
+    </section>
+
+    <!-- 01: 4 Heart Balloons -->
+    <section class="screen" data-step="1">
+      <h2>Open These Balloons Sweetheart 😘❤️</h2>
+      <p class="subtext">Har wish mein tumhare liye ek dil se nikli dua hai.</p>
+
+      <div id="balloonGrid" class="balloon-grid"></div>
+      <p id="balloonStatus" class="status-text">0 / 4 popped</p>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="toCandleBtn" class="btn btn-primary next-btn" type="button" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- 02: Candle -->
+    <section class="screen" data-step="2">
+      <h2>Make a wish for the beautiful moments waiting for us</h2>
+      <div class="candle-box">
+        <div id="flame" class="flame"></div>
+        <div class="candle"></div>
+        <button id="blowBtn" class="btn btn-secondary" type="button">
+          Aankhein band karo, wish mango, phir candle blow karo ✨
+        </button>
+        <p id="wishMsg" class="status-text"></p>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="toMemoriesBtn" class="btn btn-primary next-btn" type="button" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- 03: Memories -->
+    <section class="screen" data-step="3">
+      <h2>Our Little Moments</h2>
+      <div class="photo-card">
+        <img id="memoryImg" src="./photo1.jpg" alt="Memory photo" />
+        <p id="memoryCaption" class="caption"></p>
+      </div>
+
+      <div class="photo-controls">
+        <button id="prevPhotoBtn" class="btn btn-ghost" type="button">Prev Photo</button>
+        <span id="photoCounter" class="status-text">1 / 4</span>
+        <button id="nextPhotoBtn" class="btn btn-ghost" type="button">Next Photo</button>
+      </div>
+      <p id="photoGateHint" class="status-text gate-hint">Sabhi 4 photos dekhne ke baad Read Letter unlock hoga.</p>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="toLetterBtn" class="btn btn-primary next-btn" type="button" disabled>Read Letter</button>
+      </div>
+    </section>
+
+    <!-- 04: Interactive Envelope -> Letter -->
+    <section class="screen" data-step="4">
+      <div class="letter-pill">✨ A Letter For Someone Truly Special ✨</div>
+      <h2 id="letterTitle">To Hira, With All My Heart ❤️</h2>
+      <div id="envelopeStage" class="envelope-stage">
+        <button id="envelopeBtn" class="envelope-btn" type="button" aria-label="Tap the envelope to open">
+          <span class="envelope-back"></span>
+          <span class="envelope-paper-peek"></span>
+          <span class="envelope-front"></span>
+          <span class="envelope-flap"></span>
+          <span class="envelope-seal" aria-hidden="true">💗</span>
+        </button>
+        <p id="envelopeHint" class="envelope-hint">Tap the envelope to open! 💌</p>
+      </div>
+
+      <div id="letterCard" class="letter-card hidden-letter">
+        <h2 id="letterTitle">To Hira, With All My Heart ❤️</h2>
+        <p id="letterBody" class="letter-body"></p>
+        <p id="letterSign" class="letter-sign"></p>
+        <button id="closeEnvelopeBtn" class="btn btn-ghost seal-again-btn" type="button">
+          Close Envelope
+        </button>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="toGame5Btn" class="btn btn-primary next-btn" type="button" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- 05: Video 2 Memory Game -> Reveals Existing DUA Card -->
+    <section class="screen" data-step="5">
+      <div id="gameBox" class="memory-game-box">
+        <p class="eyebrow">05 • MINI GAME</p>
+        <h2 id="gameHeading">Let's Play A Little Memory Game ❤️</h2>
+        <p id="gameStats" class="status-text">Moves: 0 • Pairs: 0/6</p>
+
+        <div id="memoryGameGrid" class="memory-game-grid" aria-label="Memory card game"></div>
+
+        <button id="restartGameBtn" class="btn btn-ghost restart-game-btn" type="button">
+          Restart
+        </button>
+      </div>
+
+      <div id="duaRevealCard" class="letter-card center-card hidden-letter">
+        <p class="eyebrow">05 • DUA</p>
+        <h2>A Prayer for Every Tomorrow</h2>
+        <p class="letter-body">
+          Har subah nayi umeed laye, har shaam sukoon de, aur tumhari har muskurahat salamat rahe.
+        </p>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="toGame6Btn" class="btn btn-primary next-btn" type="button" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- 06: Tic-Tac-Toe -> Reveals Existing Reminder Card -->
+    <section class="screen" data-step="6">
+      <div id="tttBox" class="ttt-box">
+        <p class="eyebrow">06 • MINI GAME</p>
+        <h2 id="tttHeading">Heart vs X Tic-Tac-Toe ❤️</h2>
+        <p id="tttStatus" class="status-text">Your turn (❤️)</p>
+
+        <div id="tttGrid" class="ttt-grid" aria-label="Tic Tac Toe board"></div>
+
+        <button id="restartTttBtn" class="btn btn-ghost restart-game-btn" type="button">
+          Restart
+        </button>
+      </div>
+
+      <div id="reminderRevealCard" class="letter-card center-card hidden-letter">
+        <p class="eyebrow">06 • REMINDER</p>
+        <h2>One Thing I Hope You Remember</h2>
+        <p class="letter-body">
+          Tum meri zindagi mein ek bohot khaas jagah rakhti ho. Waqt badalta rahe, saal guzarte rahein, meri dua hai tum hamesha khush, mehfooz aur kamyab raho. ❤️
+        </p>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="toFinalBtn" class="btn btn-primary next-btn" type="button" disabled>Final</button>
+      </div>
+    </section>
+
+    <!-- 07: Final / Replay -->
+    <section class="screen" data-step="7">
+      <p class="eyebrow">07 • FINAL</p>
+      <h1>Happy New Year 2027, Mari Jan 😘❤️</h1>
+      <p class="subtext">May this year bring you peace, courage, beautiful surprises, and countless reasons to smile. Here is to a new chapter filled with hope. ✨</p>
+      <div class="nav-row">
+        <button class="btn btn-ghost prev-btn" type="button">Back</button>
+        <button id="replayBtn" class="btn-begin" type="button">Replay ↺</button>
+      </div>
+    </section>
+
+    <footer class="audio-status">
+      <span id="audioLabel">Tap Let's Begin to start music</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
